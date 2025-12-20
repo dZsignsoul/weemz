@@ -1,0 +1,76 @@
+{
+  "last_updated": "2025-01-09T16:30:00Z",
+  "files": {
+    "secure-utils.sh": {
+      "path": "secure-utils.sh",
+      "language": "shell",
+      "lines_of_code": 150,
+      "complexity": 8,
+      "maintainability_index": 85,
+      "test_coverage": 0,
+      "documentation_coverage": 80,
+      "duplication": 0,
+      "issues": [],
+      "security_score": 95
+    },
+    "build.sh": {
+      "path": "build.sh",
+      "language": "shell",
+      "lines_of_code": 80,
+      "complexity": 12,
+      "maintainability_index": 78,
+      "test_coverage": 0,
+      "documentation_coverage": 60,
+      "duplication": 0,
+      "issues": [],
+      "security_score": 90
+    },
+    "utils.sh": {
+      "path": "utils.sh",
+      "language": "shell",
+      "lines_of_code": 45,
+      "complexity": 6,
+      "maintainability_index": 82,
+      "test_coverage": 0,
+      "documentation_coverage": 70,
+      "duplication": 0,
+      "issues": [],
+      "security_score": 88
+    }
+  },
+  "project_metrics": {
+    "total_files": 8,
+    "total_lines": 500,
+    "avg_complexity": 8.7,
+    "test_coverage": 0,
+    "documentation_coverage": 75,
+    "security_score": 91
+  },
+  "quality_thresholds": {
+    "max_complexity": 20,
+    "min_test_coverage": 80,
+    "max_file_lines": 500,
+    "max_function_lines": 50,
+    "min_documentation": 60,
+    "min_security_score": 85
+  },
+  "security_improvements": {
+    "implemented": [
+      "Input validation and sanitization",
+      "Secure patch application",
+      "Directory traversal prevention",
+      "Memory allocation optimization",
+      "Automated vulnerability scanning",
+      "Secret detection",
+      "Dependency security monitoring",
+      "Pre-commit security hooks",
+      "Secure logging practices",
+      "Updated Electron version"
+    ],
+    "metrics": {
+      "vulnerabilities_fixed": 10,
+      "security_tools_added": 5,
+      "secure_functions_created": 6
+    }
+  }
+}

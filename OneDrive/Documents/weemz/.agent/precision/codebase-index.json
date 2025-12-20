@@ -1,0 +1,46 @@
+{
+  "last_updated": null,
+  "language": "auto-detect",
+  "files": {},
+  "by_identifier": {},
+  "by_type": {
+    "functions": {},
+    "classes": {},
+    "interfaces": {},
+    "types": {},
+    "constants": {},
+    "variables": {}
+  },
+  "exports": {},
+  "imports": {},
+  "schema": {
+    "file_entry": {
+      "path": "relative/path/to/file",
+      "language": "javascript|python|java|go|rust|etc",
+      "functions": [
+        {
+          "name": "functionName",
+          "line": 10,
+          "parameters": ["param1", "param2"],
+          "return_type": "string",
+          "description": "What it does",
+          "complexity": 5,
+          "calls": ["otherFunction"],
+          "called_by": ["callerFunction"]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClassName",
+          "line": 20,
+          "methods": ["method1", "method2"],
+          "properties": ["prop1", "prop2"],
+          "extends": "BaseClass",
+          "implements": ["Interface1"]
+        }
+      ],
+      "imports": ["module1", "module2"],
+      "exports": ["export1", "export2"]
+    }
+  }
+}

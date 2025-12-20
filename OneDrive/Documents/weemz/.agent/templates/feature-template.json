@@ -1,0 +1,72 @@
+{
+  "code-feature": {
+    "id": "code-XXX",
+    "domain": "code",
+    "title": "",
+    "status": "todo",
+    "priority": "medium",
+    "tests": [
+      "Unit tests pass",
+      "Integration tests pass",
+      "Code builds without errors"
+    ],
+    "blocker": null,
+    "notes": ""
+  },
+  "research-task": {
+    "id": "research-XXX",
+    "domain": "research",
+    "title": "",
+    "status": "todo",
+    "priority": "medium",
+    "tests": [
+      "Hypothesis documented",
+      "Evidence collected and logged",
+      "Findings summarized"
+    ],
+    "blocker": null,
+    "notes": ""
+  },
+  "ops-task": {
+    "id": "ops-XXX",
+    "domain": "ops",
+    "title": "",
+    "status": "todo",
+    "priority": "medium",
+    "tests": [
+      "Deployment successful",
+      "Monitoring in place",
+      "Rollback plan documented"
+    ],
+    "blocker": null,
+    "notes": ""
+  },
+  "docs-task": {
+    "id": "docs-XXX",
+    "domain": "docs",
+    "title": "",
+    "status": "todo",
+    "priority": "medium",
+    "tests": [
+      "Documentation is accurate",
+      "Examples work as written",
+      "Covers all key scenarios"
+    ],
+    "blocker": null,
+    "notes": ""
+  },
+  "design-task": {
+    "id": "design-XXX",
+    "domain": "design",
+    "title": "",
+    "status": "todo",
+    "priority": "medium",
+    "tests": [
+      "Architecture decision recorded",
+      "Trade-offs documented",
+      "Implementation plan clear"
+    ],
+    "blocker": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "endpoints": {},
+  "data_models": {},
+  "contracts": {},
+  "schema": {
+    "endpoint": {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "file": "routes/auth.js",
+      "line": 45,
+      "parameters": {
+        "body": {
+          "email": {"type": "string", "required": true, "format": "email"},
+          "password": {"type": "string", "required": true, "minLength": 8}
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Login successful",
+          "schema": {"token": "string", "user": "User"}
+        },
+        "400": {"description": "Validation error"},
+        "401": {"description": "Invalid credentials"}
+      },
+      "authentication": "none",
+      "rate_limit": "5 per minute",
+      "example_request": "curl -X POST /api/auth/login -d '{\"email\":\"user@example.com\"}'",
+      "example_response": "{\"token\":\"eyJ...\",\"user\":{\"id\":1}}",
+      "tests": ["valid_login", "invalid_password", "missing_email"]
+    },
+    "model": {
+      "name": "User",
+      "file": "models/User.js",
+      "fields": {
+        "id": {"type": "integer", "primary_key": true},
+        "email": {"type": "string", "unique": true, "indexed": true},
+        "password": {"type": "string", "hashed": true},
+        "created_at": {"type": "datetime", "auto": true}
+      },
+      "relationships": {
+        "profile": {"type": "has_one", "model": "Profile"},
+        "posts": {"type": "has_many", "model": "Post"}
+      },
+      "validation": {
+        "email": "Must be valid email format",
+        "password": "Min 8 chars, must contain number and special char"
+      }
+    }
+  }
+}

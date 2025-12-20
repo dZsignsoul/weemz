@@ -1,0 +1,84 @@
+{
+  "error_patterns": {},
+  "recovery_procedures": {},
+  "language_specific": {},
+  "schema": {
+    "error_pattern": {
+      "pattern": "Cannot read property '.*' of undefined",
+      "languages": ["javascript", "typescript"],
+      "category": "null_reference",
+      "severity": "high",
+      "likely_causes": [
+        "Missing null check",
+        "Async timing issue",
+        "Incorrect data structure"
+      ],
+      "diagnostic_steps": [
+        "Check if variable is defined",
+        "Verify async operations completed",
+        "Log variable value before access"
+      ],
+      "fixes": [
+        {
+          "approach": "Optional chaining",
+          "code": "obj?.prop?.nested",
+          "when_to_use": "Modern JS/TS projects"
+        },
+        {
+          "approach": "Null check",
+          "code": "if (obj && obj.prop) { }",
+          "when_to_use": "Legacy projects"
+        }
+      ],
+      "prevention": "Use TypeScript strict mode or add runtime validation"
+    },
+    "recovery_procedure": {
+      "scenario": "Tests failing after deployment",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Identify failing tests",
+          "command": "npm test -- --verbose"
+        },
+        {
+          "step": 2,
+          "action": "Check recent changes",
+          "command": "git log --oneline -10"
+        },
+        {
+          "step": 3,
+          "action": "Run single failing test",
+          "command": "npm test -- path/to/test.js"
+        },
+        {
+          "step": 4,
+          "action": "Compare with working version",
+          "command": "git diff HEAD~1 path/to/file.js"
+        },
+        {
+          "step": 5,
+          "action": "Fix and verify",
+          "command": "npm test && npm run build"
+        }
+      ],
+      "rollback_plan": "git revert HEAD && deploy"
+    },
+    "language_recovery": {
+      "javascript": {
+        "module_not_found": "npm install <module>",
+        "syntax_error": "Check for missing brackets/semicolons",
+        "memory_leak": "Use Chrome DevTools heap snapshot"
+      },
+      "python": {
+        "module_not_found": "pip install <module>",
+        "indentation_error": "Check spaces vs tabs",
+        "memory_leak": "Use memory_profiler"
+      },
+      "go": {
+        "package_not_found": "go get <package>",
+        "race_condition": "go test -race",
+        "memory_leak": "Use pprof"
+      }
+    }
+  }
+}

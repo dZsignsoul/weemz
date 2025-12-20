@@ -1,0 +1,43 @@
+{
+  "lastUpdated": "2025-01-09T00:00:00Z",
+  "code": {
+    "testsPassing": true,
+    "buildStatus": "passing",
+    "knownIssues": [],
+    "environment": {
+      "language": "shell/javascript/typescript",
+      "framework": "VSCode fork build system",
+      "dependencies": ["node", "npm", "electron", "gulp"]
+    }
+  },
+  "research": {
+    "activeHypotheses": [],
+    "evidenceCollected": [],
+    "decisionsNeeded": []
+  },
+  "ops": {
+    "deploymentStatus": "automated",
+    "incidents": [],
+    "slaStatus": "healthy",
+    "monitoring": ["GitHub Actions CI/CD", "Daily builds", "Multi-platform testing"]
+  },
+  "docs": {
+    "coverage": "comprehensive",
+    "outdatedDocs": [],
+    "missingDocs": []
+  },
+  "design": {
+    "architectureDecisions": [
+      "VSCode fork with custom branding and patches",
+      "Build system using shell scripts and patches",
+      "Multi-platform support (Linux, macOS, Windows)",
+      "Patch-based architecture for maintainability",
+      "OpenVSX marketplace instead of Microsoft marketplace",
+      "MIT license for all binaries",
+      "Telemetry completely removed",
+      "No Microsoft cloud services integration"
+    ],
+    "technicalDebt": [],
+    "upcomingRefactors": []
+  }
+}

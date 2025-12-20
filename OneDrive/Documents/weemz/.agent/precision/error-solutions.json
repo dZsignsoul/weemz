@@ -1,0 +1,35 @@
+{
+  "errors": [],
+  "patterns": {},
+  "schema": {
+    "error": {
+      "id": "ERR-001",
+      "error_signature": "Cannot read property 'x' of undefined",
+      "language": "javascript",
+      "category": "null_reference|type_error|import_error|runtime_error",
+      "occurrences": [
+        {
+          "file": "src/auth.js",
+          "line": 45,
+          "timestamp": "ISO8601",
+          "context": "Accessing user.profile.name"
+        }
+      ],
+      "root_cause": "Missing null check before property access",
+      "solution": "Add optional chaining: user?.profile?.name",
+      "prevention": "Use TypeScript or add validation",
+      "fix_time_seconds": 120,
+      "success_rate": 0.95
+    },
+    "pattern": {
+      "error_pattern": "Module not found: '.*'",
+      "quick_fix": "Check package.json and run install command",
+      "language_specific": {
+        "javascript": "npm install <module>",
+        "python": "pip install <module>",
+        "go": "go get <module>",
+        "rust": "cargo add <module>"
+      }
+    }
+  }
+}

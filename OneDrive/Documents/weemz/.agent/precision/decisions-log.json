@@ -1,0 +1,23 @@
+{
+  "decisions": [],
+  "schema": {
+    "decision": {
+      "id": "DEC-001",
+      "timestamp": "ISO8601",
+      "category": "architecture|library|pattern|tooling",
+      "decision": "Use JWT for authentication",
+      "rationale": "Stateless, scalable, industry standard",
+      "alternatives_considered": [
+        {
+          "option": "Session-based auth",
+          "pros": ["Simple", "Server-controlled"],
+          "cons": ["Stateful", "Scaling issues"]
+        }
+      ],
+      "impact": ["All auth endpoints", "User model", "Middleware"],
+      "made_by": "agent|user",
+      "reviewed": false,
+      "outcome": "successful|needs_revision|rolled_back"
+    }
+  }
+}

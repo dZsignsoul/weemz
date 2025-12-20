@@ -1,0 +1,31 @@
+{
+  "impact_map": {},
+  "change_history": [],
+  "schema": {
+    "file_impact": {
+      "file": "src/auth.js",
+      "direct_dependents": ["src/middleware/auth.js", "src/routes/users.js"],
+      "indirect_dependents": ["src/routes/posts.js", "src/routes/comments.js"],
+      "affects_api": true,
+      "api_endpoints": ["/login", "/logout", "/refresh"],
+      "affects_database": true,
+      "database_tables": ["users", "sessions"],
+      "affects_ui": true,
+      "ui_components": ["Login.jsx", "AuthProvider.jsx"],
+      "tests_to_run": ["auth.test.js", "integration/auth.test.js", "e2e/login.test.js"],
+      "migration_needed": false,
+      "breaking_change": false,
+      "risk_level": "high|medium|low"
+    },
+    "change_record": {
+      "timestamp": "ISO8601",
+      "file": "src/auth.js",
+      "change_type": "modified|added|deleted",
+      "lines_changed": "45-67",
+      "purpose": "Added JWT refresh logic",
+      "predicted_impact": ["middleware/auth.js", "routes/users.js"],
+      "actual_impact": ["middleware/auth.js", "routes/users.js", "tests/auth.test.js"],
+      "prediction_accuracy": 0.85
+    }
+  }
+}

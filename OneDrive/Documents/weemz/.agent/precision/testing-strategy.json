@@ -1,0 +1,31 @@
+{
+  "strategies": {},
+  "test_patterns": {},
+  "coverage_map": {},
+  "schema": {
+    "module_strategy": {
+      "module": "auth",
+      "test_type": "unit|integration|e2e",
+      "approach": "Mock JWT library, test token validation",
+      "fixtures": ["valid_token", "expired_token", "invalid_token"],
+      "mocks": ["JWT library", "User database"],
+      "test_files": ["auth.test.js", "integration/auth.test.js"],
+      "coverage_target": 90,
+      "critical_paths": ["login", "token_validation", "refresh"]
+    },
+    "pattern": {
+      "pattern_name": "API endpoint testing",
+      "applies_to": ["routes/*.js", "api/*.js"],
+      "template": "Test status codes, response format, error cases",
+      "example": "describe('POST /login') { it('returns 200 with valid creds') }",
+      "required_tests": ["success_case", "validation_errors", "auth_errors"]
+    },
+    "coverage": {
+      "file": "src/auth.js",
+      "coverage_percent": 85,
+      "uncovered_lines": [45, 67, 89],
+      "uncovered_functions": ["refreshToken", "logoutAll"],
+      "risk_level": "medium"
+    }
+  }
+}

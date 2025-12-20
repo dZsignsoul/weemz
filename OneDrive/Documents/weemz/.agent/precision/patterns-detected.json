@@ -1,0 +1,36 @@
+{
+  "detected_patterns": {},
+  "anti_patterns": {},
+  "best_practices": {},
+  "schema": {
+    "pattern": {
+      "name": "JWT Authentication",
+      "category": "authentication|database|api|ui|testing",
+      "files": ["auth.js", "middleware/auth.js", "routes/auth.js"],
+      "components": ["token_generation", "validation", "refresh_logic"],
+      "implementation": "Generate JWT on login, validate on protected routes",
+      "variants": ["local_auth", "oauth", "api_key"],
+      "language_agnostic": true,
+      "examples": {
+        "javascript": "jwt.sign(payload, secret)",
+        "python": "jwt.encode(payload, secret)",
+        "go": "jwt.NewWithClaims(method, claims)"
+      }
+    },
+    "anti_pattern": {
+      "name": "Nested callbacks",
+      "severity": "medium",
+      "locations": ["file1.js:30-45", "file2.js:100-120"],
+      "problem": "Callback hell, hard to read and maintain",
+      "solution": "Use async/await or promises",
+      "refactor_example": "async function() { await doSomething(); }"
+    },
+    "best_practice": {
+      "name": "Error handling",
+      "applies_to": "all",
+      "rule": "Always handle errors, never swallow exceptions",
+      "good_example": "try { } catch(e) { logger.error(e); throw e; }",
+      "bad_example": "try { } catch(e) { }"
+    }
+  }
+}

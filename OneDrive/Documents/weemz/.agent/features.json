@@ -1,0 +1,220 @@
+{
+  "domains": {
+    "code": {
+      "description": "Software development features and improvements",
+      "features": [
+        {
+          "id": "code-001",
+          "domain": "code",
+          "title": "Telemetry removal and privacy patches",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Telemetry disabled", "No Microsoft tracking", "Privacy settings enforced"],
+          "blocker": null,
+          "notes": "Core feature - telemetry.patch removes all Microsoft telemetry"
+        },
+        {
+          "id": "code-002",
+          "domain": "code",
+          "title": "Custom branding (VSCodium)",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Custom logo displays", "VSCodium branding applied", "No VSCode references"],
+          "blocker": null,
+          "notes": "brand.patch and binary-name.patch handle rebranding"
+        },
+        {
+          "id": "code-003",
+          "domain": "code",
+          "title": "OpenVSX marketplace integration",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Extensions load from open-vsx.org", "Marketplace accessible", "Extension search works"],
+          "blocker": null,
+          "notes": "fix-gallery.patch switches from MS marketplace to OpenVSX"
+        },
+        {
+          "id": "code-004",
+          "domain": "code",
+          "title": "Disable Microsoft cloud services",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Settings sync disabled", "Cloud features removed", "No MS service calls"],
+          "blocker": null,
+          "notes": "disable-cloud.patch, disable-settingssync-logger.patch"
+        },
+        {
+          "id": "code-005",
+          "domain": "code",
+          "title": "Disable Copilot integration",
+          "status": "passing",
+          "priority": "medium",
+          "tests": ["Copilot features removed", "No Copilot prompts"],
+          "blocker": null,
+          "notes": "disable-copilot.patch removes GitHub Copilot integration"
+        },
+        {
+          "id": "code-006",
+          "domain": "code",
+          "title": "Signature verification bypass",
+          "status": "passing",
+          "priority": "medium",
+          "tests": ["Extensions install without signature check", "No verification errors"],
+          "blocker": null,
+          "notes": "disable-signature-verification.patch allows unsigned extensions"
+        },
+        {
+          "id": "code-007",
+          "domain": "code",
+          "title": "Multi-architecture support",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Builds on x64, arm64, armhf, riscv64, loong64, ppc64le", "All platforms tested"],
+          "blocker": null,
+          "notes": "arch-*.patch files in linux/ directory"
+        },
+        {
+          "id": "code-009",
+          "domain": "code",
+          "title": "Security-first development practices",
+          "status": "passing",
+          "priority": "critical",
+          "tests": ["Input validation implemented", "Secure patch application", "No command injection vulnerabilities"],
+          "blocker": null,
+          "notes": "secure-utils.sh provides validated functions for all operations"
+        },
+        {
+          "id": "code-010",
+          "domain": "code",
+          "title": "Automated vulnerability scanning",
+          "status": "passing",
+          "priority": "critical",
+          "tests": ["Trivy scans dependencies", "TruffleHog detects secrets", "CodeQL analyzes code"],
+          "blocker": null,
+          "notes": "security-scan.yml workflow runs on push/PR/schedule"
+        }
+      ]
+    },
+    "research": {
+      "description": "Investigation, analysis, and learning tasks",
+      "features": []
+    },
+    "ops": {
+      "description": "Operations, deployment, monitoring, and infrastructure",
+      "features": [
+        {
+          "id": "ops-001",
+          "domain": "ops",
+          "title": "Multi-platform build system",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Linux builds work", "macOS builds work", "Windows builds work"],
+          "blocker": null,
+          "notes": "Shell scripts: build.sh, build_cli.sh, simple_build.sh"
+        },
+        {
+          "id": "ops-002",
+          "domain": "ops",
+          "title": "GitHub Actions CI/CD",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Automated builds on push", "Release artifacts generated", "All platforms build"],
+          "blocker": null,
+          "notes": "Workflows in .github/workflows/ for stable-linux, stable-macos, stable-windows"
+        },
+        {
+          "id": "ops-003",
+          "domain": "ops",
+          "title": "Package distribution (snap, flatpak, brew, winget, choco)",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Snap package available", "Flatpak available", "Package managers work"],
+          "blocker": null,
+          "notes": "Multiple distribution channels documented in README"
+        },
+        {
+          "id": "ops-004",
+          "domain": "ops",
+          "title": "Automated version tracking",
+          "status": "passing",
+          "priority": "medium",
+          "tests": ["Upstream VSCode version tracked", "Auto-build on new releases"],
+          "blocker": null,
+          "notes": "update_upstream.sh, check_tags.sh, upstream/*.json"
+        }
+      ]
+    },
+    "docs": {
+      "description": "Documentation, guides, and knowledge capture",
+      "features": [
+        {
+          "id": "docs-001",
+          "domain": "docs",
+          "title": "Comprehensive user documentation",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Getting started guide exists", "Installation docs complete", "Migration guide available"],
+          "blocker": null,
+          "notes": "docs/ directory with getting-started, migration, usage, troubleshooting"
+        },
+        {
+          "id": "docs-002",
+          "domain": "docs",
+          "title": "Build documentation",
+          "status": "passing",
+          "priority": "medium",
+          "tests": ["Build instructions clear", "Prerequisites documented"],
+          "blocker": null,
+          "notes": "docs/howto-build.md"
+        },
+        {
+          "id": "docs-003",
+          "domain": "docs",
+          "title": "Extension marketplace documentation",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["OpenVSX usage explained", "Extension compatibility documented"],
+          "blocker": null,
+          "notes": "docs/extensions.md, docs/extensions-compatibility.md"
+        }
+      ]
+    },
+    "design": {
+      "description": "Architecture, system design, and planning",
+      "features": [
+        {
+          "id": "design-001",
+          "domain": "design",
+          "title": "Patch-based architecture",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["Patches apply cleanly", "Patch system maintainable", "Easy to update"],
+          "blocker": null,
+          "notes": "patches/ directory with 30+ patches organized by platform and feature"
+        },
+        {
+          "id": "design-002",
+          "domain": "design",
+          "title": "FLOSS licensing (MIT)",
+          "status": "passing",
+          "priority": "high",
+          "tests": ["All code MIT licensed", "No proprietary components"],
+          "blocker": null,
+          "notes": "Core value proposition - free/libre binaries vs MS proprietary license"
+        }
+      ]
+    }
+  },
+  "schema": {
+    "feature": {
+      "id": "unique-id",
+      "domain": "code|research|ops|docs|design",
+      "title": "Short description",
+      "status": "todo|in-progress|passing|failing|blocked",
+      "priority": "high|medium|low",
+      "tests": ["list of test criteria"],
+      "blocker": "description if blocked",
+      "notes": "additional context"
+    }
+  }
+}

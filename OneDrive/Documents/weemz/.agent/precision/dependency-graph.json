@@ -1,0 +1,35 @@
+{
+  "last_updated": null,
+  "internal_dependencies": {},
+  "external_dependencies": {},
+  "dependency_tree": {},
+  "circular_dependencies": [],
+  "schema": {
+    "internal": {
+      "src/auth.js": {
+        "imports": ["src/api.js", "src/utils.js"],
+        "imported_by": ["src/routes/auth.js", "src/middleware/auth.js"],
+        "exports": ["validateLogin", "generateToken"],
+        "used_by": ["src/routes/auth.js"]
+      }
+    },
+    "external": {
+      "package_name": {
+        "version": "1.2.3",
+        "used_in": ["src/auth.js", "src/api.js"],
+        "purpose": "HTTP client",
+        "license": "MIT",
+        "security_issues": [],
+        "alternatives": ["fetch", "axios"],
+        "breaking_changes": {
+          "1.0.0_to_2.0.0": "API changed from callbacks to promises"
+        }
+      }
+    },
+    "circular": {
+      "cycle": ["fileA.js", "fileB.js", "fileA.js"],
+      "severity": "high",
+      "suggestion": "Extract shared code to separate module"
+    }
+  }
+}

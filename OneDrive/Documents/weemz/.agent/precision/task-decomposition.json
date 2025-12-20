@@ -1,0 +1,38 @@
+{
+  "tasks": [],
+  "schema": {
+    "task": {
+      "id": "TASK-001",
+      "title": "Add user authentication",
+      "status": "todo|in_progress|blocked|completed",
+      "priority": "high|medium|low",
+      "created": "ISO8601",
+      "completed": null,
+      "subtasks": [
+        {
+          "id": "TASK-001-1",
+          "title": "Create User model",
+          "status": "completed",
+          "files_affected": ["models/User.js"],
+          "tests_added": ["models/User.test.js"],
+          "completed": "ISO8601"
+        },
+        {
+          "id": "TASK-001-2",
+          "title": "Add JWT generation",
+          "status": "in_progress",
+          "dependencies": ["TASK-001-1"],
+          "files_affected": ["utils/jwt.js"],
+          "blocked_by": null
+        }
+      ],
+      "acceptance_criteria": [
+        "User can register with email/password",
+        "User can login and receive token",
+        "Token validates correctly"
+      ],
+      "tests_passing": false,
+      "documentation_updated": false
+    }
+  }
+}

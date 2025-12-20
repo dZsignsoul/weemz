@@ -1,0 +1,39 @@
+{
+  "last_updated": null,
+  "test_runs": [],
+  "build_runs": [],
+  "runtime_errors": [],
+  "performance_metrics": {},
+  "schema": {
+    "test_run": {
+      "timestamp": "ISO8601",
+      "command": "npm test | pytest | go test",
+      "exit_code": 0,
+      "duration_ms": 1234,
+      "tests_passed": 10,
+      "tests_failed": 0,
+      "coverage": 85,
+      "failures": [
+        {
+          "test_file": "path/to/test",
+          "test_name": "should do something",
+          "error": "Expected X but got Y",
+          "stack_trace": "...",
+          "fixed": false,
+          "fix_applied": null
+        }
+      ]
+    },
+    "runtime_error": {
+      "timestamp": "ISO8601",
+      "file": "path/to/file",
+      "line": 45,
+      "error_type": "TypeError|ReferenceError|etc",
+      "message": "Cannot read property of undefined",
+      "stack_trace": "...",
+      "context": "What was happening",
+      "fix_applied": "Added null check",
+      "fixed_at": "ISO8601"
+    }
+  }
+}
