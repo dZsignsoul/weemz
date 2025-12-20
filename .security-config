@@ -1,0 +1,31 @@
+# Dependency security configuration for weemz project
+
+# NPM audit configuration
+audit-level=moderate
+fund=false
+
+# Security scanning rules
+[security]
+# Automatically fix vulnerabilities where possible
+auto-fix=true
+
+# Severity levels to fail on
+fail-on=high,critical
+
+# Exclude development dependencies from security scans in production
+production-only=true
+
+# Timeout for security scans (in seconds)
+timeout=300
+
+[dependencies]
+# Electron version constraints for security
+electron=^33.0.0
+
+# Minimum Node.js version for security
+node=>=18.17.0
+
+[audit-ignore]
+# Temporary ignores for known false positives
+# Format: advisory-id:reason:expiry-date
+# Example: 1234:false-positive:2024-12-31

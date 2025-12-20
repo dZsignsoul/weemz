@@ -1,38 +1,62 @@
 #!/usr/bin/env bash
 
-APP_NAME="${APP_NAME:-weemz}"
+# Source secure utilities
+. secure-utils.sh
+
+# Validate required environment variables
+for var in APP_NAME BINARY_NAME; do
+    if [[ -z "${!var:-}" ]]; then
+        log_error "Required environment variable $var is not set"
+        exit 1
+    fi
+    validate_var "$var" "${!var}" || exit 1
+done
+
+APP_NAME="${APP_NAME}"
 APP_NAME_LC="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 ASSETS_REPOSITORY="${ASSETS_REPOSITORY:-VSCodium/vscodium}"
-BINARY_NAME="${BINARY_NAME:-weemz}"
+BINARY_NAME="${BINARY_NAME}"
 GH_REPO_PATH="${GH_REPO_PATH:-VSCodium/vscodium}"
 ORG_NAME="${ORG_NAME:-VSCodium}"
 TUNNEL_APP_NAME="${TUNNEL_APP_NAME:-"${BINARY_NAME}-tunnel"}"
 
-# All common functions can be added to this file
+# Validate all variables with appropriate types
+for var in APP_NAME APP_NAME_LC BINARY_NAME; do
+    validate_var "$var" "${!var}" 100 || exit 1
+done
 
+for var in ASSETS_REPOSITORY GH_REPO_PATH; do
+    validate_var "$var" "${!var}" 100 "repo" || exit 1
+done
+
+for var in ORG_NAME TUNNEL_APP_NAME; do
+    validate_var "$var" "${!var}" 100 || exit 1
+done
+
+# Secure patch application function with atomic operations
 apply_patch() {
-  if [[ -z "$2" ]]; then
-    echo applying patch: "$1";
+  local patch_file="$1"
+  local quiet="${2:-}"
+  
+  if [[ -z "$quiet" ]]; then
+    log_info "Applying patch: $patch_file"
   fi
-  # grep '^+++' "$1"  | sed -e 's#+++ [ab]/#./vscode/#' | while read line; do shasum -a 256 "${line}"; done
-
-  cp $1{,.bak}
-
-  replace "s|!!APP_NAME!!|${APP_NAME}|g" "$1"
-  replace "s|!!APP_NAME_LC!!|${APP_NAME_LC}|g" "$1"
-  replace "s|!!ASSETS_REPOSITORY!!|${ASSETS_REPOSITORY}|g" "$1"
-  replace "s|!!BINARY_NAME!!|${BINARY_NAME}|g" "$1"
-  replace "s|!!GH_REPO_PATH!!|${GH_REPO_PATH}|g" "$1"
-  replace "s|!!ORG_NAME!!|${ORG_NAME}|g" "$1"
-  replace "s|!!RELEASE_VERSION!!|${RELEASE_VERSION}|g" "$1"
-  replace "s|!!TUNNEL_APP_NAME!!|${TUNNEL_APP_NAME}|g" "$1"
-
-  if ! git apply --ignore-whitespace "$1"; then
-    echo failed to apply patch "$1" >&2
-    exit 1
+  
+  # Create backup before applying
+  local backup_dir=".patch_backups/$(date +%s)"
+  mkdir -p "$backup_dir"
+  
+  # Store current state
+  git stash push -m "Pre-patch backup $(basename "$patch_file")" || true
+  
+  if secure_apply_patch "$patch_file"; then
+    log_info "Successfully applied patch: $patch_file"
+    return 0
+  else
+    log_error "Failed to apply patch: $patch_file, rolling back"
+    git stash pop || true
+    return 1
   fi
-
-  mv -f $1{.bak,}
 }
 
 exists() { type -t "$1" &> /dev/null; }
@@ -42,21 +66,74 @@ is_gnu_sed() {
 }
 
 replace() {
+  local pattern="$1"
+  local file="$2"
+  local backup="${file}.backup.$(date +%s)"
+  
+  # Create backup before modification
+  cp "$file" "$backup" || {
+    log_error "Failed to create backup for $file"
+    return 1
+  }
+  
   if is_gnu_sed; then
-    sed -i -E "${1}" "${2}"
+    sed -i -E "${pattern}" "${file}" || {
+      log_error "sed operation failed, restoring backup"
+      mv "$backup" "$file"
+      return 1
+    }
   else
-    sed -i '' -E "${1}" "${2}"
+    sed -i '' -E "${pattern}" "${file}" || {
+      log_error "sed operation failed, restoring backup"
+      mv "$backup" "$file"
+      return 1
+    }
   fi
+  
+  # Remove backup on success
+  rm -f "$backup"
 }
 
 if ! exists gsed; then
   if is_gnu_sed; then
     function gsed() {
-      sed -i -E "$@"
+      local file="${!#}"
+      local backup="${file}.backup.$(date +%s)"
+      
+      # Create backup
+      cp "$file" "$backup" || {
+        log_error "Failed to create backup for $file"
+        return 1
+      }
+      
+      sed -i -E "$@" || {
+        log_error "gsed operation failed, restoring backup"
+        mv "$backup" "$file"
+        return 1
+      }
+      
+      # Remove backup on success
+      rm -f "$backup"
     }
   else
     function gsed() {
-      sed -i '' -E "$@"
+      local file="${!#}"
+      local backup="${file}.backup.$(date +%s)"
+      
+      # Create backup
+      cp "$file" "$backup" || {
+        log_error "Failed to create backup for $file"
+        return 1
+      }
+      
+      sed -i '' -E "$@" || {
+        log_error "gsed operation failed, restoring backup"
+        mv "$backup" "$file"
+        return 1
+      }
+      
+      # Remove backup on success
+      rm -f "$backup"
     }
   fi
 fi

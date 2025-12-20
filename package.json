@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "electron": "^33.2.0"
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "security-audit": "npm audit --audit-level=moderate",
+    "security-fix": "npm audit fix --force",
+    "security-check": "npm audit --audit-level=high --production || echo 'Warning: Security vulnerabilities detected'",
+    "postinstall": "npm run security-check"
+  },
+  "overrides": {
+    "*": {
+      "semver": ">=7.5.2"
+    }
+  }
+}

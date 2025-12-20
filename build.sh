@@ -1,18 +1,55 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091
 
-set -ex
+set -euo pipefail
 
+# Source secure utilities
+. secure-utils.sh
 . version.sh
 
 if [[ "${SHOULD_BUILD}" == "yes" ]]; then
-  echo "MS_COMMIT=\"${MS_COMMIT}\""
+  log_info "Starting build process"
 
   . prepare_vscode.sh
 
-  cd vscode || { echo "'vscode' dir not found"; exit 1; }
+  secure_cd vscode
 
-  export NODE_OPTIONS="--max-old-space-size=8192"
+  # Set memory limit based on available system resources with bounds checking
+  MEMORY_LIMIT=$(get_safe_memory_limit)
+  
+  # Cross-platform memory availability check
+  AVAILABLE_MEM=2048  # Default fallback
+  if [[ "${OS_NAME}" == "linux" ]] && command -v free >/dev/null 2>&1; then
+    AVAILABLE_MEM=$(free -m 2>/dev/null | awk '/^Mem:/{print $7}' || echo "2048")
+  elif [[ "${OS_NAME}" == "osx" ]] && command -v vm_stat >/dev/null 2>&1; then
+    # macOS memory calculation with error handling
+    local vm_output
+    vm_output=$(vm_stat 2>/dev/null) || {
+      log_info "vm_stat failed, using default memory"
+      AVAILABLE_MEM=4096
+    }
+    
+    if [[ -n "$vm_output" ]]; then
+      local pages_free=$(echo "$vm_output" | awk '/Pages free:/{gsub(/[^0-9]/, "", $3); print $3}' 2>/dev/null || echo "0")
+      local page_size=$(echo "$vm_output" | awk '/page size of/{gsub(/[^0-9]/, "", $8); print $8}' 2>/dev/null || echo "4096")
+      
+      if [[ "$pages_free" -gt 0 && "$page_size" -gt 0 ]]; then
+        AVAILABLE_MEM=$(( (pages_free * page_size) / 1024 / 1024 ))
+      else
+        AVAILABLE_MEM=4096
+      fi
+    fi
+  elif [[ "${OS_NAME}" == "windows" ]]; then
+    # Windows fallback - use conservative estimate
+    AVAILABLE_MEM=4096
+  fi
+  
+  if [[ $MEMORY_LIMIT -gt $AVAILABLE_MEM ]]; then
+    MEMORY_LIMIT=$((AVAILABLE_MEM / 2))
+    log_info "Adjusted memory limit to ${MEMORY_LIMIT}MB based on available memory"
+  fi
+  export NODE_OPTIONS="--max-old-space-size=${MEMORY_LIMIT}"
+  log_info "Set Node.js memory limit to ${MEMORY_LIMIT}MB"
 
   npm run monaco-compile-check
   npm run valid-layers-check

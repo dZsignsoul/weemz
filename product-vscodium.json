@@ -1,0 +1,45 @@
+{
+  "extensionAllowedBadgeProviders": [
+    "badgen.net",
+    "flat.badgen.net",
+    "img.shields.io",
+    "gitlab.com",
+    "circleci.com",
+    "travis-ci.org",
+    "travis-ci.com",
+    "codecov.io",
+    "coveralls.io"
+  ],
+  "extensionAllowedBadgeProvidersRegex": [
+    "^https:\\/\\/github\\.com\\/[^/]+\\/[^/]+\\/(actions\\/)?workflows\\/.*badge\\.svg"
+  ],
+  "extensionEnabledApiProposals": {
+    "jeanp413.open-remote-ssh": [
+      "resolvers",
+      "tunnels",
+      "terminalDataWriteEvent",
+      "contribRemoteHelp",
+      "contribViewsRemote"
+    ],
+    "jeanp413.open-remote-wsl": [
+      "resolvers",
+      "contribRemoteHelp",
+      "contribViewsRemote"
+    ]
+  },
+  "extensionKind": {
+    "vscodevim.vim": ["ui"],
+    "CoenraadS.bracket-pair-colorizer-2": ["ui"]
+  },
+  "extensionPointExtensionKind": {
+    "typescriptServerPlugins": ["workspace"]
+  },
+  "extensionVirtualWorkspacesSupport": {
+    "esbenp.prettier-vscode": {
+      "default": false
+    },
+    "EditorConfig.EditorConfig": {
+      "default": false
+    }
+  }
+}

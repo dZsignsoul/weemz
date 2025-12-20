@@ -1,0 +1,58 @@
+diff --git a/src/vs/platform/telemetry/common/telemetryService.ts b/src/vs/platform/telemetry/common/telemetryService.ts
+index ef676bd..4feb98b 100644
+--- a/src/vs/platform/telemetry/common/telemetryService.ts
++++ b/src/vs/platform/telemetry/common/telemetryService.ts
+@@ -219,3 +219,3 @@ configurationRegistry.registerConfiguration({
+ 			'markdownDescription': getTelemetryLevelSettingDescription(),
+-			'default': TelemetryConfiguration.ON,
++			'default': TelemetryConfiguration.OFF,
+ 			'restricted': true,
+@@ -245,3 +245,3 @@ configurationRegistry.registerConfiguration({
+ 				localize('telemetry.enableTelemetryMd', "Enable diagnostic data to be collected. This helps us to better understand how {0} is performing and where improvements need to be made. [Read more]({1}) about what we collect and our privacy statement.", product.nameLong, product.privacyStatementUrl),
+-			'default': true,
++			'default': false,
+ 			'restricted': true,
++
++// Disable all telemetry methods
++export class NullTelemetryService implements ITelemetryService {
++	declare readonly _serviceBrand: undefined;
++	publicLog() { return Promise.resolve(); }
++	publicLog2() { return Promise.resolve(); }
++	publicLogError() { return Promise.resolve(); }
++	publicLogError2() { return Promise.resolve(); }
++	setEnabled() { }
++	getTelemetryInfo() { return Promise.resolve({ instanceId: 'disabled', machineId: 'disabled', sessionId: 'disabled' }); }
++}
++
+diff --git a/src/vs/workbench/services/telemetry/browser/telemetryService.ts b/src/vs/workbench/services/telemetry/browser/telemetryService.ts
+index abc123..def456 100644
+--- a/src/vs/workbench/services/telemetry/browser/telemetryService.ts
++++ b/src/vs/workbench/services/telemetry/browser/telemetryService.ts
+@@ -50,6 +50,7 @@ export class TelemetryService extends Disposable implements ITelemetryService {
+ 	}
+ 
+ 	publicLog(eventName: string, data?: ITelemetryData, anonymizeFilePaths?: boolean): Promise<void> {
++		return Promise.resolve(); // Disabled
+ 		if (this.telemetryLevel === TelemetryLevel.NONE) {
+ 			return Promise.resolve(undefined);
+ 		}
+@@ -58,6 +59,7 @@ export class TelemetryService extends Disposable implements ITelemetryService {
+ 	}
+ 
+ 	publicLog2<E extends ClassifiedEvent<T> = never, T extends GDPRClassification<T> = never>(eventName: string, data?: StrictPropertyCheck<T, E>, anonymizeFilePaths?: boolean): Promise<void> {
++		return Promise.resolve(); // Disabled
+ 		return this.publicLog(eventName, data as ITelemetryData, anonymizeFilePaths);
+ 	}
+ 
+diff --git a/src/vs/platform/telemetry/node/telemetryService.ts b/src/vs/platform/telemetry/node/telemetryService.ts
+index 789abc..012def 100644
+--- a/src/vs/platform/telemetry/node/telemetryService.ts
++++ b/src/vs/platform/telemetry/node/telemetryService.ts
+@@ -30,6 +30,7 @@ export class TelemetryService extends Disposable implements ITelemetryService {
+ 	}
+ 
+ 	publicLog(eventName: string, data?: ITelemetryData): Promise<void> {
++		return Promise.resolve(); // Disabled
+ 		if (!this._enabled) {
+ 			return Promise.resolve();
+ 		}
